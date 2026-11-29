@@ -9,7 +9,7 @@ export function RequireAuth() {
     return <p role="status" className="text-sm text-muted-foreground">Checking your sign-in...</p>;
   }
   if (auth.status === "signed-out") {
-    return <Navigate to="/sign-in" replace state={{ from: location.pathname }} />;
+    return <Navigate to="/sign-in" replace state={{ from: location.pathname + location.search + location.hash }} />;
   }
   return <Outlet />;
 }

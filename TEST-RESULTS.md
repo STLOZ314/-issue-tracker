@@ -420,3 +420,21 @@ Browser checks used intercepted sample API responses because the live browser se
 
 The API's role chart grants `issue:delete` to technicalManager and not developer;
 automated permission tests confirm both.
+
+## Lab 06-04 - Part 2 - Step 14
+
+Browser checks used a simulated signed-in session and intercepted sample issue
+responses, not the live database. No database issues were added.
+
+| Check | Observed |
+|---|---|
+| Frontend tests | 18 files / 165 tests passed, including the provided Part 2 tests and additional focused tests. |
+| Frontend TypeScript check | `npx tsc --noEmit -p tsconfig.app.json` passed with no output. |
+| Default search | Five sample issues, Page 1, Previous disabled. |
+| Search word | `orchid` produced `/search?q=orchid` and one sample result. |
+| Status and Back | Selecting open added `status=open`; Back restored status `any`. |
+| Paging and filter | Next added `page=2`; selecting open removed `page`. |
+| Refresh | `/search?status=open` retained the filter and four sample results. |
+| Copied address in another tab | `/search?q=orchid` showed the same sample query and result with separately intercepted responses. |
+| Invalid address values | `status=banana&page=-4&sort=sideways` displayed status `any`, Page 1 and newest first. |
+| Live authenticated search | Not run; interactive account sign-in was unavailable. |

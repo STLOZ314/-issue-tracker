@@ -14,15 +14,16 @@ function SignInDestination() {
   return <p>Sign-in destination: {location.state?.from}</p>;
 }
 
-function renderApp(auth: AuthState) {
+function renderApp(auth: AuthState, path = "/edit/abc") {
   return render(
     <AuthContext.Provider value={auth}>
-      <MemoryRouter initialEntries={["/edit/abc"]}>
+      <MemoryRouter initialEntries={[path]}>
         <NavBar />
         <Routes>
           <Route path="/sign-in" element={<SignInDestination />} />
           <Route element={<RequireAuth />}>
             <Route path="/edit/abc" element={<p>Protected issue</p>} />
+            <Route path="/search" element={<p>Protected search</p>} />
           </Route>
         </Routes>
       </MemoryRouter>
@@ -43,6 +44,11 @@ describe("Authentication routes", () => {
     renderApp({ status: "signed-out" });
     expect(screen.getByText("Sign-in destination: /edit/abc")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Sign in" })).toBeInTheDocument();
+  });
+
+  it("preserves search filters in a signed-out user's destination", () => {
+    renderApp({ status: "signed-out" }, "/search?q=login&status=open#results");
+    expect(screen.getByText("Sign-in destination: /search?q=login&status=open#results")).toBeInTheDocument();
   });
 
   it("shows protected content and the user's role", () => {

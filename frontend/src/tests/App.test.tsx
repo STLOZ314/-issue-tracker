@@ -149,6 +149,32 @@ describe('Protected routes', () => {
   })
 })
 
+describe('Search screen in the app', () => {
+  it('has a Search link in the bar that opens the search screen', async () => {
+    installFakeApi()
+    renderAppAt('/', manager)
+    await screen.findByText('Showing 4 of 4 issues')
+    await userEvent.click(within(screen.getByRole('navigation')).getByRole('link', { name: 'Search' }))
+    expect(await screen.findByRole('heading', { name: 'Search issues' })).toBeInTheDocument()
+    expect(within(screen.getByRole('navigation')).getByRole('link', { name: 'Search' })).toHaveAttribute('aria-current', 'page')
+  })
+
+  it('is protected like every other screen', async () => {
+    installFakeApi()
+    renderAppAt('/search', signedOut)
+    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument()
+  })
+
+  it('opens the edit screen from a search result', async () => {
+    installFakeApi()
+    renderAppAt('/search', manager)
+    await screen.findByRole('heading', { name: 'Footer links are broken' })
+    const card = screen.getByRole('heading', { name: 'Footer links are broken' }).closest('article') as HTMLElement
+    await userEvent.click(within(card).getByRole('button', { name: 'View' }))
+    expect(await screen.findByRole('heading', { name: 'Edit issue' })).toBeInTheDocument()
+  })
+})
+
 describe('Navigation bar and the session', () => {
   it('shows the name, the role, and a Sign out button when signed in', async () => {
     installFakeApi()
