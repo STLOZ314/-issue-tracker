@@ -1,8 +1,15 @@
 import { Outlet, Route, Routes, useNavigate } from "react-router";
+import { Toaster } from "@/components/ui/toast";
+import { RequireAuth } from "./auth/RequireAuth";
+import { useAuth } from "./auth/AuthContext";
+import { can, hasRole } from "./auth/permissions";
+import { useExpiredSession } from "./auth/useExpiredSession";
 import { NavBar } from "./components/NavBar";
 import { IssueListPage } from "./pages/IssueListPage";
 import { IssueEditPage } from "./pages/IssueEditPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { SearchPage } from "./pages/SearchPage";
+import { SignInPage } from "./pages/SignInPage";
 
 function Layout() {
   return (
@@ -20,21 +27,51 @@ function Layout() {
       <main className="mx-auto max-w-4xl p-4">
         <Outlet />
       </main>
+      <Toaster />
     </>
   );
 }
 
 function RoutedIssueListPage() {
   const navigate = useNavigate();
-  return <IssueListPage onSelect={(id) => navigate(`/edit/${id}`)} />;
+  const auth = useAuth();
+  const handleExpired = useExpiredSession();
+  const role = auth.status === "signed-in" ? auth.user.role : undefined;
+
+  return (
+    <>
+      {!hasRole(role) && (
+        <p className="mb-4 rounded-md border p-3 text-sm text-muted-foreground">
+          You are signed in, but your account has no role yet, so you can look but not change anything.
+        </p>
+      )}
+      <IssueListPage
+        onSelect={(id) => navigate(`/edit/${id}`)}
+        onUnauthorized={handleExpired}
+        canCreate={can(role, "issue:create")}
+        canChangeStatus={hasRole(role)}
+        canDelete={can(role, "issue:delete")}
+      />
+    </>
+  );
+}
+
+function SearchRoute() {
+  const navigate = useNavigate();
+  const handleExpired = useExpiredSession();
+  return <SearchPage onSelect={(id) => navigate(`/edit/${id}`)} onUnauthorized={handleExpired} />;
 }
 
 function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<RoutedIssueListPage />} />
-        <Route path="edit/:id" element={<IssueEditPage />} />
+        <Route path="sign-in" element={<SignInPage />} />
+        <Route element={<RequireAuth />}>
+          <Route index element={<RoutedIssueListPage />} />
+          <Route path="edit/:id" element={<IssueEditPage />} />
+          <Route path="search" element={<SearchRoute />} />
+        </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

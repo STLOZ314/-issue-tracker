@@ -405,3 +405,84 @@ Browser checks used intercepted sample API responses because the live browser se
 | 4. Remove the three trims | 2 tests failed / 74 passed: spaces-only input and trimmed submission. Restored all three trims. |
 | 5. Remove the server-detail loop | 1 test failed / 75 passed: server field problems were not placed next to their fields. Restored the loop. |
 | 6. Disconnect the title input | 16 tests failed / 60 passed across 3 files, including add and edit tests. Restored the field spread. |
+
+## Lab 06-04 - Part 1 - Steps 9 and 10
+
+| Check | Observed |
+|---|---|
+| Frontend tests | 16 files / 133 tests passed, including the provided Part 1 tests and additional focused tests. |
+| Frontend TypeScript check | `npx tsc --noEmit -p tsconfig.app.json` passed with no output. |
+| Signed-out browser | Opening `/` redirected to the sign-in page. |
+| Eve, Bo, Quinn, Pat, Tia and Nate account checks | Not run; interactive account sign-ins were unavailable. |
+| Eve's unauthorized status changes | Not run against the live API; the exact server messages were not observed. |
+| Expired cookie | Not run in a real browser session. Automated tests cover handling a mocked 401 and a failed sign-out. |
+| Google sign-in | Not run. The local API configuration does not currently register a Google social provider. |
+
+The API's role chart grants `issue:delete` to technicalManager and not developer;
+automated permission tests confirm both.
+
+## Lab 06-04 - Part 2 - Step 14
+
+Browser checks used a simulated signed-in session and intercepted sample issue
+responses, not the live database. No database issues were added.
+
+| Check | Observed |
+|---|---|
+| Frontend tests | 18 files / 165 tests passed, including the provided Part 2 tests and additional focused tests. |
+| Frontend TypeScript check | `npx tsc --noEmit -p tsconfig.app.json` passed with no output. |
+| Default search | Five sample issues, Page 1, Previous disabled. |
+| Search word | `orchid` produced `/search?q=orchid` and one sample result. |
+| Status and Back | Selecting open added `status=open`; Back restored status `any`. |
+| Paging and filter | Next added `page=2`; selecting open removed `page`. |
+| Refresh | `/search?status=open` retained the filter and four sample results. |
+| Copied address in another tab | `/search?q=orchid` showed the same sample query and result with separately intercepted responses. |
+| Invalid address values | `status=banana&page=-4&sort=sideways` displayed status `any`, Page 1 and newest first. |
+| Live authenticated search | Not run; interactive account sign-in was unavailable. |
+
+## Lab 06-04 - Steps 15 and 16
+
+The six-person and live API checks were not run because interactive sign-ins
+were unavailable. No server refusal messages were observed.
+
+| Account | Add form | Status dropdowns | Delete buttons | Navbar |
+|---|---|---|---|---|
+| Eve (developer) | Not run | Not run | Not run | Not run |
+| Bo (businessAnalyst) | Not run | Not run | Not run | Not run |
+| Quinn (qualityAnalyst) | Not run | Not run | Not run | Not run |
+| Pat (productManager) | Not run | Not run | Not run | Not run |
+| Tia (technicalManager) | Not run | Not run | Not run | Not run |
+| Nate (no role) | Not run | Not run | Not run | Not run |
+
+| Live check | Observed |
+|---|---|
+| Eve changes a status on an unassigned issue | Not run; exact refusal message not observed. |
+| Eve changes a status to closed | Not run; exact refusal message not observed. |
+| Delete session cookie and retry | Not run in a real browser. |
+| Google sign-in | Not run; the local API does not register a Google social provider. |
+
+The seven search checks and their simulated-data limitation are recorded under
+Step 14 above. Each experiment below was performed separately in an isolated
+worktree, ran the full 165-test frontend suite, and was restored afterwards.
+Counts differ from the lab because this repository also includes focused tests.
+
+| Experiment | Observed |
+|---|---|
+| 1. Remove signed-out route guard | 5 tests failed / 160 passed; protected-route redirects failed. Restored. |
+| 2. Grant developer delete in the API chart | 2 tests failed / 163 passed; role-aware UI and chart checks failed. Restored. |
+| 3. Skip sign-out in expired-session handler | 6 tests failed / 159 passed; expiry and sign-out checks failed. Restored. |
+| 4. Remove signed-in redirect | 5 tests failed / 160 passed; sign-in redirect checks failed. Restored. |
+| 5. Remove add-success toast | 1 test failed / 164 passed; add-notification check failed. Restored. |
+| 6. Ignore list-load 401 | 2 tests failed / 163 passed; expiry checks failed. Restored. |
+| 7. Make `hasRole` always true | 6 tests failed / 159 passed; unknown-role and UI checks failed. Restored. |
+| 8. Keep the page when filters change | 2 tests failed / 163 passed; filter reset and history checks failed. Restored. |
+| 9. Remove both stale-response safeguards | 1 test failed / 164 passed; the added delayed-response test detected the stale result. Restored. |
+| 10. Accept any status from the URL | 2 tests failed / 163 passed; invalid-filter checks failed. Restored. |
+| 11. Always enable Next | 2 tests failed / 163 passed; last-page checks failed. Restored. |
+
+| Final check | Observed |
+|---|---|
+| Frontend tests | 18 files / 165 tests passed. |
+| Frontend TypeScript check | Passed with no output. |
+| Frontend production build | Passed; Vite reported a chunk-size warning. |
+| API TypeScript build | Passed. The root build script also runs `npm install`; dependencies were already present, so the equivalent API compile and frontend build were run separately. |
+| Production server fallback | `/`, `/search?status=open`, and `/sign-in` returned HTTP 200 SPA HTML. A signed-out browser redirected the search address to sign-in, and refreshing sign-in worked. Authenticated search refresh remains untested. |

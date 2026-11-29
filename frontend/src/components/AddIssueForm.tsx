@@ -53,7 +53,11 @@ export function AddIssueForm({
       if (clearOnSuccess) form.reset(emptyDraft);
     } catch (error) {
       if (!(error instanceof ApiError)) {
-        form.setError("root.server", { message: "Could not reach the server" });
+        form.setError("root.server", {
+          message: error instanceof Error && !(error instanceof TypeError)
+            ? error.message
+            : "Could not reach the server",
+        });
         return;
       }
 
