@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { ApiError, getIssue, updateIssue, type IssueDraft } from "../api";
+import { useExpiredSession } from "../auth/useExpiredSession";
 import { AddIssueForm } from "../components/AddIssueForm";
 import type { Issue } from "../types";
 
@@ -18,6 +19,7 @@ function errorMessage(error: unknown): string {
 export function IssueEditPage() {
   const { id = "" } = useParams();
   const navigate = useNavigate();
+  const handleExpired = useExpiredSession();
   const [state, setState] = useState<EditState>({ kind: "loading", id: "" });
 
   useEffect(() => {
@@ -26,14 +28,23 @@ export function IssueEditPage() {
       (issue) => {
         if (active) setState({ kind: "loaded", id, issue });
       },
-      (error: unknown) => {
-        if (active) setState({ kind: "error", id, message: errorMessage(error) });
+      async (error: unknown) => {
+        if (!active) return;
+        if (error instanceof ApiError && error.status === 401) {
+          try {
+            await handleExpired();
+          } catch (signOutError) {
+            if (active) setState({ kind: "error", id, message: errorMessage(signOutError) });
+          }
+          return;
+        }
+        setState({ kind: "error", id, message: errorMessage(error) });
       },
     );
     return () => {
       active = false;
     };
-  }, [id]);
+  }, [id, handleExpired]);
 
   if (state.kind === "loading" || state.id !== id) {
     return <p role="status">Loading issue...</p>;
@@ -57,8 +68,15 @@ export function IssueEditPage() {
   };
 
   async function saveIssue(draft: IssueDraft) {
-    await updateIssue(issue._id, draft);
-    navigate("/");
+    try {
+      await updateIssue(issue._id, draft);
+      navigate("/");
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        await handleExpired();
+      }
+      throw error;
+    }
   }
 
   return (
