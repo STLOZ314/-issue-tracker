@@ -10,6 +10,7 @@ import { IssueEditPage } from "./pages/IssueEditPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { SearchPage } from "./pages/SearchPage";
 import { SignInPage } from "./pages/SignInPage";
+import { BoardPage } from "./pages/BoardPage";
 
 function Layout() {
   return (
@@ -62,6 +63,21 @@ function SearchRoute() {
   return <SearchPage onSelect={(id) => navigate(`/edit/${id}`)} onUnauthorized={handleExpired} />;
 }
 
+function BoardRoute() {
+  const navigate = useNavigate();
+  const auth = useAuth();
+  const handleExpired = useExpiredSession()
+  const role = auth.status === 'signed-in' ? auth.user.role : undefined;
+
+  return (
+    <BoardPage 
+      onSelect={(id) => navigate(`/edit/${id}`)}
+      onUnauthorized={handleExpired}
+      canChangeStatus={hasRole(role)}
+     
+    />
+  )
+}
 function App() {
   return (
     <Routes>
@@ -71,6 +87,7 @@ function App() {
           <Route index element={<RoutedIssueListPage />} />
           <Route path="edit/:id" element={<IssueEditPage />} />
           <Route path="search" element={<SearchRoute />} />
+          <Route path="board" element={<BoardRoute/>} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
