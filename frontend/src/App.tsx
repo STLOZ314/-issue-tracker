@@ -11,6 +11,7 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { SearchPage } from "./pages/SearchPage";
 import { SignInPage } from "./pages/SignInPage";
 import { BoardPage } from "./pages/BoardPage";
+import { DashboardPage } from "./pages/DashboardPage";
 
 function Layout() {
   return (
@@ -78,6 +79,12 @@ function BoardRoute() {
     />
   )
 }
+        
+function DashboardRoute() {
+  const handleExpired = useExpiredSession();
+  return <DashboardPage onUnauthorized={handleExpired} />;
+}
+
 function App() {
   return (
     <Routes>
@@ -88,6 +95,7 @@ function App() {
           <Route path="edit/:id" element={<IssueEditPage />} />
           <Route path="search" element={<SearchRoute />} />
           <Route path="board" element={<BoardRoute/>} />
+          <Route path="dashboard" element={<DashboardRoute />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

@@ -34,6 +34,7 @@ export function NavBar() {
           <NavLink to="/" end className={linkClass}>Issues</NavLink>
           <NavLink to="/search" className={linkClass}>Search</NavLink>
           <NavLink to="/board" className={linkClass}>Board</NavLink>
+          <NavLink to="/dashboard" className={linkClass}>Dashboard</NavLink>
           <span className="px-2 text-sm text-muted-foreground">
             {auth.user.name}
             {hasRole(auth.user.role) ? ` (${auth.user.role})` : " (no role yet)"}
