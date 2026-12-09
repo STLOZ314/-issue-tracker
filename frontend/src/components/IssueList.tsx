@@ -53,7 +53,7 @@ export function IssueList({
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2">
           {shown.map((issue) => (
-            <li key={issue._id}>
+            <li key={issue._id} className="min-w-0">
               <IssueCard
                 issue={issue}
                 onSelect={onSelect}

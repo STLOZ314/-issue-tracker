@@ -2,6 +2,8 @@
 
 A RESTful API issue tracker built with Node.js, Express, TypeScript, and React.
 
+The public IssueForge welcome page is available at `/welcome`; sign in from there to use the tracker.
+
 ## Live Deployment
 
 - **Cloud Run Service URL**: https://issue-tracker-517911843323.us-central1.run.app
