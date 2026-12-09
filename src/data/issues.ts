@@ -30,6 +30,7 @@ export interface Issue {
   status: "open" | "in-progress" | "closed";
   classification: "unclassified" | "approved" | "unapproved" | "duplicate";
   priority: "low" | "medium" | "high";
+  storyPoints?: number;
   author: IssueUserRef;
   assignedTo?: IssueUserRef;
   createdOn: Date;

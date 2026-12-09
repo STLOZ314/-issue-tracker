@@ -3,6 +3,7 @@ import { issueSchema, statusSchema } from "./types";
 
 import type { CreateIssueInput } from "./schemas/issueForm";
 import type { Issue, Status } from "./types";
+import { storyPointsSchema, workloadSummarySchema } from "../../src/schemas/workloadSchemas";
 import { titleSuggestionSchema, type TitleSuggestion } from "../../src/schemas/titleRewriteSchemas";
 
 type FieldProblem = { path: string; message: string };
@@ -129,4 +130,31 @@ export function setStatus(id: string, status: Status): Promise<Issue> {
 
 export async function deleteIssue(id: string): Promise<void> {
   await send(`/issues/${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
+const workloadIssueSchema = z.object({
+  _id: z.string(),
+  title: z.string(),
+  status: statusSchema,
+  assignedTo: z.object({ userId: z.string(), fullName: z.string() }).optional(),
+  storyPoints: storyPointsSchema.optional(),
+});
+
+export type WorkloadIssue = z.infer<typeof workloadIssueSchema>;
+export type WorkloadSummary = z.infer<typeof workloadSummarySchema>;
+
+export function getWorkload(): Promise<WorkloadSummary[]> {
+  return getJson("/api/workload", z.array(workloadSummarySchema));
+}
+
+export function getWorkloadIssues(page: number): Promise<{ issues: WorkloadIssue[]; hasNext: boolean }> {
+  return getJson(`/api/workload/issues?page=${page}`, z.object({ issues: z.array(workloadIssueSchema), hasNext: z.boolean() }));
+}
+
+export async function setStoryPoints(id: string, storyPoints: number): Promise<void> {
+  await send(`/api/workload/issues/${encodeURIComponent(id)}/estimate`, withBody("PUT", { storyPoints: storyPointsSchema.parse(storyPoints) }));
+}
+
+export async function clearStoryPoints(id: string): Promise<void> {
+  await send(`/api/workload/issues/${encodeURIComponent(id)}/estimate`, { method: "DELETE" });
 }

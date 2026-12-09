@@ -12,6 +12,7 @@ import { SearchPage } from "./pages/SearchPage";
 import { SignInPage } from "./pages/SignInPage";
 import { BoardPage } from "./pages/BoardPage";
 import { DashboardPage } from "./pages/DashboardPage";
+import { WorkloadPage } from "./pages/WorkloadPage";
 import { WelcomePage } from "./pages/WelcomePage";
 
 function Layout() {
@@ -98,6 +99,7 @@ function App() {
           <Route path="search" element={<SearchRoute />} />
           <Route path="board" element={<BoardRoute/>} />
           <Route path="dashboard" element={<DashboardRoute />} />
+          <Route path="workload" element={<WorkloadPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

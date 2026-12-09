@@ -9,6 +9,7 @@ import { requireAuth } from "./middleware/requireAuth.js";
 import issuesRouter from "./routes/issues.js";
 import triageRouter from "./routes/triage.js";
 import { usersRouter } from "./routes/users.js";
+import workloadRouter from "./routes/workload.js";
 
 export const app = express();
 
@@ -29,6 +30,7 @@ app.get("/api/me", requireAuth, (req, res) => {
 app.use("/issues", requireAuth, issuesRouter);
 app.use("/triage", requireAuth, triageRouter);
 app.use("/users", requireAuth, usersRouter);
+app.use("/api/workload", requireAuth, workloadRouter);
 
 const dist = path.join(import.meta.dirname, "../frontend/dist");
 
