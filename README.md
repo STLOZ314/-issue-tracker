@@ -1,18 +1,44 @@
-# Issue Tracker
+# IssueForge
 
 A RESTful API issue tracker built with Node.js, Express, TypeScript, and React.
 
 The public IssueForge welcome page is available at `/welcome`; sign in from there to use the tracker.
 
+## Local setup
+
+1. Install Node.js 24 and have a MongoDB database available.
+2. From the repository root, install both sets of dependencies:
+
+   ```sh
+   npm ci
+   npm ci --prefix frontend
+   ```
+
+3. Create a private `.env` file in the repository root with these settings:
+   - `MONGODB_URI`: the MongoDB connection string.
+   - `BETTER_AUTH_SECRET`: a private random value at least 32 characters long.
+   - `BETTER_AUTH_URL`: `http://localhost:3000` for local development.
+   - `CLIENT_ORIGIN`: `http://localhost:5173` for the Vite development server.
+   - `GROQ_API_KEY`: your private Groq API key, needed for AI suggestions.
+   - `GROQ_MODEL`: the Groq model to use, such as `openai/gpt-oss-20b`.
+
+   Keep `.env` and all secret values out of Git, documentation, and screenshots.
+4. In one terminal run `npm run dev` from the repository root. In another, run
+   `npm run dev --prefix frontend` and open `http://localhost:5173/welcome`.
+5. To build and serve the production app locally, run `npm run build` and then
+   `npm start` from the root. When serving the frontend from the API, set
+   `CLIENT_ORIGIN` to the same origin as `BETTER_AUTH_URL`, for example
+   `http://localhost:3000`.
+
 ## Live Deployment
 
-- **Cloud Run Service URL**: https://issue-tracker-517911843323.us-central1.run.app
-- **Health Check**: https://issue-tracker-517911843323.us-central1.run.app/health
-- **Issues Endpoint**: https://issue-tracker-517911843323.us-central1.run.app/issues
-
-Live: https://issue-tracker-517911843323.us-central1.run.app (sign-in, roles and ownership, Lab 05-04)
+- **Cloud Run Service URL**: https://issue-tracker-ivnvgl25oa-uc.a.run.app
+- **Health Check**: https://issue-tracker-ivnvgl25oa-uc.a.run.app/health
 
 The live service is backed by the MongoDB Atlas `issueTracker.issues` collection.
+Configure the same environment variables on Cloud Run, including `GROQ_API_KEY` and
+`GROQ_MODEL`. Set `BETTER_AUTH_URL` and `CLIENT_ORIGIN` to the exact service origin
+used in the browser. Use email sign-in on the live service; Google sign-in is not configured.
 
 ## Sign-in
 
@@ -28,7 +54,7 @@ The API exposes `GET /api/workload`, `GET /api/workload/issues?page=1`, and
 
 Signed-in users with one of the five roles can request a title suggestion while editing an issue.
 The helper uses the saved issue text; Accept only fills the form, and Save changes is still required.
-Configure `GROQ_API_KEY` privately in the server environment (and on Cloud Run for deployment).
+Configure `GROQ_API_KEY` and `GROQ_MODEL` privately in the server environment (and on Cloud Run for deployment).
 The authenticated `POST /issues/:id/title-suggestion` endpoint accepts an empty JSON object,
 requires `ai:rewriteTitle`, and returns a validated title and reason without saving the issue.
 
@@ -52,15 +78,14 @@ The API exposes Better Auth's email/password endpoints:
 
 Send `{"name":"Alex Example","email":"alex@example.com","password":"a-long-password"}`
 to sign up, or `{"email":"alex@example.com","password":"a-long-password"}` to
-sign in. Retain the returned cookie for subsequent requests. The landing page
-remains public. Authentication does not yet define roles or permissions.
+sign in. Retain the returned cookie for subsequent requests. The welcome page remains public; issue operations are subject to role permissions.
 
 ### Protected issue routes
 
 All `/issues` endpoints require a valid Better Auth session and return
 `401 {"error":"Please sign in first"}` when the request has no valid session.
 The authenticated user's id and name populate `req.user` and are used for
-issue authorship and activity attribution. `/`, `/health`, and `/api/auth/*`
+issue authorship and activity attribution. `/welcome`, `/health`, and `/api/auth/*`
 remain public so visitors can reach the application and sign in.
 
 ## Module 4 Deployment — 2026-10-07
