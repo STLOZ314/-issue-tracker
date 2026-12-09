@@ -3,6 +3,7 @@ import { issueSchema, statusSchema } from "./types";
 
 import type { CreateIssueInput } from "./schemas/issueForm";
 import type { Issue, Status } from "./types";
+import { titleSuggestionSchema, type TitleSuggestion } from "../../src/schemas/titleRewriteSchemas";
 
 type FieldProblem = { path: string; message: string };
 
@@ -92,6 +93,15 @@ export function searchIssues(params: SearchParams): Promise<Issue[]> {
 
 export function getIssue(id: string): Promise<Issue> {
   return getJson(`/issues/${encodeURIComponent(id)}`, issueSchema);
+}
+
+export async function suggestIssueTitle(id: string): Promise<TitleSuggestion> {
+  const result = await getJson(
+    `/issues/${encodeURIComponent(id)}/title-suggestion`,
+    z.object({ suggestion: titleSuggestionSchema }),
+    withBody("POST", {}),
+  );
+  return result.suggestion;
 }
 
 export function createIssue(draft: IssueDraft): Promise<Issue> {
