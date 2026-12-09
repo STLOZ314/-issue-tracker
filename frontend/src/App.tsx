@@ -1,4 +1,4 @@
-import { Outlet, Route, Routes, useNavigate } from "react-router";
+import { Link, Outlet, Route, Routes, useNavigate } from "react-router";
 import { Toaster } from "@/components/ui/toast";
 import { RequireAuth } from "./auth/RequireAuth";
 import { useAuth } from "./auth/AuthContext";
@@ -13,21 +13,22 @@ import { SignInPage } from "./pages/SignInPage";
 import { BoardPage } from "./pages/BoardPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { WorkloadPage } from "./pages/WorkloadPage";
+import { WelcomePage } from "./pages/WelcomePage";
 
 function Layout() {
   return (
     <>
-      <header className="border-b">
-        <div className="mx-auto flex max-w-4xl flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-sm font-medium text-primary">Signal Harbor</p>
+      <header className="border-b bg-card">
+        <div className="mx-auto flex max-w-5xl flex-col gap-4 p-4 md:flex-row md:flex-wrap md:items-center md:justify-between">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold tracking-wide text-primary"><Link to="/welcome">IssueForge</Link></p>
             <h1 className="text-xl font-semibold">Issue Tracker</h1>
-            <p className="text-sm text-muted-foreground">Bring every issue into focus.</p>
+            <p className="text-sm text-muted-foreground">Turn issues into progress.</p>
           </div>
           <NavBar />
         </div>
       </header>
-      <main className="mx-auto max-w-4xl p-4">
+      <main className="mx-auto max-w-5xl p-4">
         <Outlet />
       </main>
       <Toaster />
@@ -91,6 +92,7 @@ function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="sign-in" element={<SignInPage />} />
+        <Route path="welcome" element={<WelcomePage />} />
         <Route element={<RequireAuth />}>
           <Route index element={<RoutedIssueListPage />} />
           <Route path="edit/:id" element={<IssueEditPage />} />

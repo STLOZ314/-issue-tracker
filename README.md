@@ -2,6 +2,8 @@
 
 A RESTful API issue tracker built with Node.js, Express, TypeScript, and React.
 
+The public IssueForge welcome page is available at `/welcome`; sign in from there to use the tracker.
+
 ## Live Deployment
 
 - **Cloud Run Service URL**: https://issue-tracker-517911843323.us-central1.run.app
@@ -21,6 +23,14 @@ with unassigned work shown separately. Any signed-in user can view the totals; T
 can set or clear whole-number estimates from 0 to 100. Estimates are saved on issues and survive refresh.
 The API exposes `GET /api/workload`, `GET /api/workload/issues?page=1`, and
 `PUT` or `DELETE /api/workload/issues/:id/estimate`; the PUT body is `{"storyPoints": 3}`.
+
+### AI title suggestions
+
+Signed-in users with one of the five roles can request a title suggestion while editing an issue.
+The helper uses the saved issue text; Accept only fills the form, and Save changes is still required.
+Configure `GROQ_API_KEY` privately in the server environment (and on Cloud Run for deployment).
+The authenticated `POST /issues/:id/title-suggestion` endpoint accepts an empty JSON object,
+requires `ai:rewriteTitle`, and returns a validated title and reason without saving the issue.
 
 Email/password authentication is provided by Better Auth 1.7.7 and stored in the
 same MongoDB database (`issueTracker`). Configure these environment variables

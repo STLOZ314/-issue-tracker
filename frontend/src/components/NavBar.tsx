@@ -28,7 +28,7 @@ export function NavBar() {
   }
 
   return (
-    <nav aria-label="Main" className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+    <nav aria-label="Main" className="flex min-w-0 flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
       {auth.status === "signed-in" && (
         <>
           <NavLink to="/" end className={linkClass}>Issues</NavLink>
@@ -36,7 +36,7 @@ export function NavBar() {
           <NavLink to="/board" className={linkClass}>Board</NavLink>
           <NavLink to="/dashboard" className={linkClass}>Dashboard</NavLink>
           <NavLink to="/workload" className={linkClass}>Workload</NavLink>
-          <span className="px-2 text-sm text-muted-foreground">
+          <span className="break-all px-2 text-sm text-muted-foreground">
             {auth.user.name}
             {hasRole(auth.user.role) ? ` (${auth.user.role})` : " (no role yet)"}
           </span>

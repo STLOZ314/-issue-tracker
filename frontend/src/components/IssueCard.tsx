@@ -30,12 +30,12 @@ export function IssueCard({
     <article>
       <Card>
         <CardContent className="flex flex-col gap-3">
-          <h3 className="text-base font-medium">{issue.title}</h3>
+          <h3 className="break-words [overflow-wrap:anywhere] text-base font-medium">{issue.title}</h3>
           <div className="flex flex-wrap items-center gap-2">
             <Badge>{issue.status}</Badge>
             <Badge variant={priorityBadge[issue.priority]}>Priority: {issue.priority}</Badge>
           </div>
-          <p className="text-sm text-muted-foreground">Reported by {issue.author.fullName}</p>
+          <p className="break-words [overflow-wrap:anywhere] text-sm text-muted-foreground">Reported by {issue.author.fullName}</p>
           <div className="flex flex-wrap items-center gap-2">
             {onSelect && (
               <Button type="button" variant="outline" size="sm" onClick={() => onSelect(issue._id)}>

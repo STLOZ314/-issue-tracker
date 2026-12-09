@@ -10,6 +10,7 @@ export const statement = {
   testCase: ["create", "setResult", "delete"],
   timeLog: ["create"],
   workload: ["read", "estimate"],
+  ai: ["rewriteTitle"],
 } as const;
 
 export const ac = createAccessControl(statement);
@@ -18,28 +19,33 @@ export const ac = createAccessControl(statement);
 export const roles = {
   developer: ac.newRole({
     workload: ["read"],
+    ai: ["rewriteTitle"],
     issue: ["create", "markFixed"],
     comment: ["create"],
     timeLog: ["create"],
   }),
   businessAnalyst: ac.newRole({
     workload: ["read"],
+    ai: ["rewriteTitle"],
     issue: ["create", "classify", "close", "assign"],
     comment: ["create"],
   }),
   qualityAnalyst: ac.newRole({
     workload: ["read"],
+    ai: ["rewriteTitle"],
     issue: ["create"],
     comment: ["create"],
     testCase: ["create", "setResult", "delete"],
   }),
   productManager: ac.newRole({
     workload: ["read"],
+    ai: ["rewriteTitle"],
     issue: ["create", "assign"],
     comment: ["create"],
   }),
   technicalManager: ac.newRole({
     workload: ["read", "estimate"],
+    ai: ["rewriteTitle"],
     issue: ["create", "assign", "delete"],
     comment: ["create", "deleteAny"],
     user: ["set-role"],
