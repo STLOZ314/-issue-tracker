@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { ApiError, getIssue, updateIssue, type IssueDraft } from "../api";
 import { useExpiredSession } from "../auth/useExpiredSession";
+import { useAuth } from "../auth/AuthContext";
+import { can } from "../auth/permissions";
 import { AddIssueForm } from "../components/AddIssueForm";
 import type { Issue } from "../types";
 
@@ -20,6 +22,7 @@ export function IssueEditPage() {
   const { id = "" } = useParams();
   const navigate = useNavigate();
   const handleExpired = useExpiredSession();
+  const auth = useAuth();
   const [state, setState] = useState<EditState>({ kind: "loading", id: "" });
 
   useEffect(() => {
@@ -84,10 +87,14 @@ export function IssueEditPage() {
       <h2>Edit issue</h2>
       <Link to="/">Back to all issues</Link>
       <AddIssueForm
+        key={issue._id}
         initial={initial}
         onAdd={saveIssue}
         submitLabel="Save changes"
         clearOnSuccess={false}
+        titleRewriter={can(auth.status === "signed-in" ? auth.user.role : undefined, "ai:rewriteTitle")
+          ? { issueId: issue._id, onUnauthorized: handleExpired }
+          : undefined}
       />
     </section>
   );

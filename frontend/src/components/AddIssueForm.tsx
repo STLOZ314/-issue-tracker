@@ -7,12 +7,14 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Textarea } from "@/components/ui/textarea";
 import { ApiError, type IssueDraft } from "../api";
 import { createIssueSchema } from "../schemas/issueForm";
+import { TitleRewriter } from "./TitleRewriter";
 
 type AddIssueFormProps = {
   onAdd: (draft: IssueDraft) => void | Promise<void>;
   initial?: IssueDraft;
   submitLabel?: string;
   clearOnSuccess?: boolean;
+  titleRewriter?: { issueId: string; onUnauthorized: () => void | Promise<void> };
 };
 
 const emptyDraft: IssueDraft = {
@@ -44,6 +46,7 @@ export function AddIssueForm({
   initial = emptyDraft,
   submitLabel = "Add issue",
   clearOnSuccess = true,
+  titleRewriter,
 }: AddIssueFormProps) {
   const form = useForm<IssueDraft>({ resolver, defaultValues: initial });
 
@@ -88,6 +91,13 @@ export function AddIssueForm({
             </Field>
           )}
         />
+        {titleRewriter && (
+          <TitleRewriter
+            issueId={titleRewriter.issueId}
+            onUnauthorized={titleRewriter.onUnauthorized}
+            onAccept={(title) => form.setValue("title", title, { shouldDirty: true, shouldValidate: true })}
+          />
+        )}
         <Controller
           name="description"
           control={form.control}

@@ -14,6 +14,14 @@ The live service is backed by the MongoDB Atlas `issueTracker.issues` collection
 
 ## Sign-in
 
+### AI title suggestions
+
+Signed-in users with one of the five roles can request a title suggestion while editing an issue.
+The helper uses the saved issue text; Accept only fills the form, and Save changes is still required.
+Configure `GROQ_API_KEY` privately in the server environment (and on Cloud Run for deployment).
+The authenticated `POST /issues/:id/title-suggestion` endpoint accepts an empty JSON object,
+requires `ai:rewriteTitle`, and returns a validated title and reason without saving the issue.
+
 Email/password authentication is provided by Better Auth 1.7.7 and stored in the
 same MongoDB database (`issueTracker`). Configure these environment variables
 before starting the server:
