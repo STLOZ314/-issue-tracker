@@ -17,6 +17,8 @@ import {
   setIssueStatus,
   updateIssue,
 } from "../controllers/issuesController.js";
+import { suggestTitle } from "../controllers/titleRewriteController.js";
+import { titleRewriteInputSchema, titleRewriteParamsSchema } from "../schemas/titleRewriteSchemas.js";
 import {
   canDeleteComment,
   canEditIssue,
@@ -78,6 +80,14 @@ issuesRouter.get(
   getTimeLogSummary,
 );
 issuesRouter.get("/:id", getIssueById);
+issuesRouter.post(
+  "/:id/title-suggestion",
+  requirePermission("ai", "rewriteTitle"),
+  validateParams(titleRewriteParamsSchema),
+  validateBody(titleRewriteInputSchema),
+  loadIssue,
+  suggestTitle,
+);
 issuesRouter.post(
   "/",
   requirePermission("issue", "create"),

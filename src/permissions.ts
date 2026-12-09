@@ -9,6 +9,7 @@ export const statement = {
   comment: ["create", "deleteAny"],
   testCase: ["create", "setResult", "delete"],
   timeLog: ["create"],
+  ai: ["rewriteTitle"],
 } as const;
 
 export const ac = createAccessControl(statement);
@@ -16,24 +17,29 @@ export const ac = createAccessControl(statement);
 // Which role gets which actions. Anything not listed is refused.
 export const roles = {
   developer: ac.newRole({
+    ai: ["rewriteTitle"],
     issue: ["create", "markFixed"],
     comment: ["create"],
     timeLog: ["create"],
   }),
   businessAnalyst: ac.newRole({
+    ai: ["rewriteTitle"],
     issue: ["create", "classify", "close", "assign"],
     comment: ["create"],
   }),
   qualityAnalyst: ac.newRole({
+    ai: ["rewriteTitle"],
     issue: ["create"],
     comment: ["create"],
     testCase: ["create", "setResult", "delete"],
   }),
   productManager: ac.newRole({
+    ai: ["rewriteTitle"],
     issue: ["create", "assign"],
     comment: ["create"],
   }),
   technicalManager: ac.newRole({
+    ai: ["rewriteTitle"],
     issue: ["create", "assign", "delete"],
     comment: ["create", "deleteAny"],
     user: ["set-role"],
