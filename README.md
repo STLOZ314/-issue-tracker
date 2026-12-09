@@ -14,6 +14,14 @@ The live service is backed by the MongoDB Atlas `issueTracker.issues` collection
 
 ## Sign-in
 
+### Story points and workload
+
+The protected Workload page totals estimated points for open and in-progress issues by assignee,
+with unassigned work shown separately. Any signed-in user can view the totals; Technical Managers
+can set or clear whole-number estimates from 0 to 100. Estimates are saved on issues and survive refresh.
+The API exposes `GET /api/workload`, `GET /api/workload/issues?page=1`, and
+`PUT` or `DELETE /api/workload/issues/:id/estimate`; the PUT body is `{"storyPoints": 3}`.
+
 Email/password authentication is provided by Better Auth 1.7.7 and stored in the
 same MongoDB database (`issueTracker`). Configure these environment variables
 before starting the server:
