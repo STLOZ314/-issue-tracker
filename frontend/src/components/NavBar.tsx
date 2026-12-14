@@ -8,8 +8,8 @@ import { useExpiredSession } from "../auth/useExpiredSession";
 
 function linkClass({ isActive }: { isActive: boolean }) {
   return cn(
-    "rounded-md px-2 py-1 text-sm",
-    isActive ? "bg-muted font-medium" : "text-muted-foreground hover:text-foreground",
+    "rounded-md px-3 py-2 text-sm transition-colors",
+    isActive ? "bg-primary font-semibold text-primary-foreground" : "font-medium text-muted-foreground hover:bg-muted hover:text-foreground",
   );
 }
 
@@ -28,7 +28,7 @@ export function NavBar() {
   }
 
   return (
-    <nav aria-label="Main" className="flex min-w-0 flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+    <nav aria-label="Main" className="flex min-w-0 flex-wrap items-center gap-1 py-3">
       {auth.status === "signed-in" && (
         <>
           <NavLink to="/" end className={linkClass}>Issues</NavLink>
@@ -36,13 +36,15 @@ export function NavBar() {
           <NavLink to="/board" className={linkClass}>Board</NavLink>
           <NavLink to="/dashboard" className={linkClass}>Dashboard</NavLink>
           <NavLink to="/workload" className={linkClass}>Workload</NavLink>
-          <span className="break-all px-2 text-sm text-muted-foreground">
-            {auth.user.name}
-            {hasRole(auth.user.role) ? ` (${auth.user.role})` : " (no role yet)"}
-          </span>
-          <Button type="button" variant="outline" size="sm" onClick={handleSignOut}>
-            Sign out
-          </Button>
+          <div className="flex min-w-0 flex-wrap items-center gap-2 sm:ml-auto">
+            <span className="break-all px-2 text-sm text-muted-foreground">
+              {auth.user.name}
+              {hasRole(auth.user.role) ? ` (${auth.user.role})` : " (no role yet)"}
+            </span>
+            <Button type="button" variant="outline" size="sm" onClick={handleSignOut}>
+              Sign out
+            </Button>
+          </div>
         </>
       )}
       {auth.status === "signed-out" && (

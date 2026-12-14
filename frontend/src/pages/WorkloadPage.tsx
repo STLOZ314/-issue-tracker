@@ -109,7 +109,10 @@ export function WorkloadPage() {
 
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="text-lg font-semibold">Workload</h2>
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-widest text-accent-foreground">Make space for progress</p>
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight">Workload</h2>
+      </div>
       <p>Story points for open and in-progress issues. Unestimated issues count as zero.</p>
       {actionMessage && <p role="status">{actionMessage}</p>}
       {actionError && <p role="alert">{actionError}</p>}
@@ -120,7 +123,7 @@ export function WorkloadPage() {
           {state.data.summary.length === 0 ? <p>No open or in-progress issues.</p> : (
             <ul className="grid gap-3 sm:grid-cols-2">
               {state.data.summary.map((group) => (
-                <li key={group.userId === null ? "unassigned" : `user-${group.userId}`} className="rounded-md border p-3">
+                <li key={group.userId === null ? "unassigned" : `user-${group.userId}`} className="rounded-xl border bg-card p-5 shadow-sm">
                   <h3 className="font-medium">{group.name}</h3>
                   <p>{group.points} points · {group.estimatedCount} of {group.issueCount} estimated</p>
                 </li>

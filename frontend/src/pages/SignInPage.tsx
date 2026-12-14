@@ -74,8 +74,12 @@ export function SignInPage() {
   }
 
   return (
-    <section className="mx-auto flex max-w-sm flex-col gap-4">
-      <h2 className="text-lg font-semibold">Sign in</h2>
+    <section className="mx-auto flex max-w-md flex-col gap-5 rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-widest text-accent-foreground">Your workspace awaits</p>
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight">Sign in</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Pick up where you left off and keep your team's work moving.</p>
+      </div>
       {linkProblem && (
         <p role="alert" className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
           {linkProblem}

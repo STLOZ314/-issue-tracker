@@ -158,7 +158,11 @@ export function SearchPage({ onSelect, onUnauthorized }: SearchPageProps) {
 
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="text-lg font-semibold">Search issues</h2>
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-widest text-accent-foreground">Find your focus</p>
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight">Search issues</h2>
+        <p className="mt-2 text-sm text-muted-foreground">Filters stay in the address, ready to bookmark or share.</p>
+      </div>
       <SearchBox key={q} q={q} onSearch={(text) => change({ q: text })} />
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
         <label className="flex flex-col gap-1 text-sm">

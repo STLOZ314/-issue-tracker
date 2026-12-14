@@ -91,7 +91,11 @@ export function BoardPage({ onSelect, onUnauthorized, canChangeStatus }: BoardPa
 
   return(
     <section className="flex flex-col gap-6">
-      <h2 className="text-lg font-semibold">Board</h2>
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-widest text-accent-foreground">Follow the flow</p>
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight">Board</h2>
+        <p className="mt-2 text-sm text-muted-foreground">See where work stands across each status.</p>
+      </div>
 
       {state.kind === 'loading' && <p role='status' className="text-sm text-muted-foreground">Loading issues...</p>}
       {state.kind === 'error' && <p role="alert" className={alertClass}>{state.message}</p>}
@@ -104,7 +108,7 @@ export function BoardPage({ onSelect, onUnauthorized, canChangeStatus }: BoardPa
             const list = issuesByStatus(state.issues, status)
             const statusId = `board-column${status}`
             return (
-              <section key={status} aria-labelledby={statusId} className="flex flex-col gap-3 rounded-lg bg-muted p-3">
+              <section key={status} aria-labelledby={statusId} className="min-w-0 flex flex-col gap-3 rounded-2xl border bg-muted p-4">
                 <div className="flex flex-col gap-1">
                   <h3 id={statusId} className="text-base font-semibold">{label}</h3>
                   <p className="text-sm text-muted-foreground">{`${list.length} ${list.length === 1 ? 'issue' : 'issues'}`}</p>
@@ -115,7 +119,7 @@ export function BoardPage({ onSelect, onUnauthorized, canChangeStatus }: BoardPa
                   (
                     <ul className="flex flex-col gap-3">
                       {list.map((issue) => (
-                        <li key={issue._id}>
+                        <li key={issue._id} className="min-w-0">
                           <IssueCard 
                             issue={issue} 
                             onSelect={onSelect}
