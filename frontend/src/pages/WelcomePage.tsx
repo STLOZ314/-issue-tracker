@@ -28,6 +28,11 @@ export function WelcomePage() {
             {auth.status === "signed-in" ? "Open issues" : "Sign in to get started"}
             <ArrowRight aria-hidden="true" />
           </Link>
+          {auth.status === "signed-out" && (
+            <Link to="/sign-up" className="text-sm font-medium text-primary-foreground underline underline-offset-4 hover:text-secondary">
+              New here? Create an account
+            </Link>
+          )}
         </div>
         <div className="flex flex-col justify-center gap-3 border-t border-primary-foreground/15 bg-primary-foreground/5 p-6 sm:p-10 lg:border-t-0 lg:border-l">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary-foreground/70">A clearer path forward</p>
