@@ -145,21 +145,42 @@ export function IssueListPage({
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      {canCreate && <AddIssueForm onAdd={handleAdd} />}
+    <div className="flex flex-col gap-8">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-widest text-accent-foreground">Your workspace</p>
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight">Issues</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Keep track of reports and the work happening around them.</p>
+      </div>
       {actionError && <p role="alert" className={alertClass}>{actionError}</p>}
-      {state.issues.length === 0 ? (
-        <p className="text-sm text-muted-foreground">
-          {canCreate ? "No issues yet. Add the first one." : "No issues yet."}
-        </p>
-      ) : (
-        <IssueList
-          issues={state.issues}
-          onSelect={onSelect}
-          onStatusChange={canChangeStatus ? handleStatusChange : undefined}
-          onDelete={canDelete ? handleDelete : undefined}
-        />
-      )}
+      <div className={canCreate ? "grid items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" : ""}>
+        <section aria-labelledby="issue-list-heading" className="min-w-0">
+          <div className="mb-4">
+            <h3 id="issue-list-heading" className="text-lg font-semibold">Your issue list</h3>
+            <p className="mt-1 text-sm text-muted-foreground">Review and manage the issues available to your team.</p>
+          </div>
+          {state.issues.length === 0 ? (
+            <p className="rounded-2xl border border-dashed bg-card p-6 text-sm text-muted-foreground">
+              {canCreate ? "No issues yet. Add the first one." : "No issues yet."}
+            </p>
+          ) : (
+            <IssueList
+              issues={state.issues}
+              onSelect={onSelect}
+              onStatusChange={canChangeStatus ? handleStatusChange : undefined}
+              onDelete={canDelete ? handleDelete : undefined}
+            />
+          )}
+        </section>
+        {canCreate && (
+          <section aria-labelledby="new-issue-heading" className="min-w-0">
+            <div className="mb-4">
+              <h3 id="new-issue-heading" className="text-lg font-semibold">Add an issue</h3>
+              <p className="mt-1 text-sm text-muted-foreground">Give your team the details they need to get started.</p>
+            </div>
+            <AddIssueForm onAdd={handleAdd} />
+          </section>
+        )}
+      </div>
     </div>
   );
 }

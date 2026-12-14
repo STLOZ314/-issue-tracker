@@ -28,9 +28,9 @@ export function IssueCard({
 
   return (
     <article>
-      <Card>
-        <CardContent className="flex flex-col gap-3">
-          <h3 className="break-words [overflow-wrap:anywhere] text-base font-medium">{issue.title}</h3>
+      <Card className="h-full shadow-sm">
+        <CardContent className="flex flex-col gap-4">
+          <h3 className="break-words [overflow-wrap:anywhere] text-base font-semibold leading-snug">{issue.title}</h3>
           <div className="flex flex-wrap items-center gap-2">
             <Badge>{issue.status}</Badge>
             <Badge variant={priorityBadge[issue.priority]}>Priority: {issue.priority}</Badge>

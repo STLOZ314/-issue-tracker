@@ -84,8 +84,8 @@ export function IssueEditPage() {
 
   return (
     <section className="flex flex-col gap-4">
-      <h2>Edit issue</h2>
-      <Link to="/">Back to all issues</Link>
+      <h2 className="text-3xl font-semibold tracking-tight">Edit issue</h2>
+      <Link to="/" className="text-sm font-medium text-primary underline-offset-4 hover:underline">Back to all issues</Link>
       <AddIssueForm
         key={issue._id}
         initial={initial}

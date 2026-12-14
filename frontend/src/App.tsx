@@ -1,4 +1,5 @@
 import { Link, Outlet, Route, Routes, useNavigate } from "react-router";
+import { Hammer } from "lucide-react";
 import { Toaster } from "@/components/ui/toast";
 import { RequireAuth } from "./auth/RequireAuth";
 import { useAuth } from "./auth/AuthContext";
@@ -19,18 +20,33 @@ function Layout() {
   return (
     <>
       <header className="border-b bg-card">
-        <div className="mx-auto flex max-w-5xl flex-col gap-4 p-4 md:flex-row md:flex-wrap md:items-center md:justify-between">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold tracking-wide text-primary"><Link to="/welcome">IssueForge</Link></p>
-            <h1 className="text-xl font-semibold">Issue Tracker</h1>
-            <p className="text-sm text-muted-foreground">Turn issues into progress.</p>
+        <div className="border-b bg-primary text-primary-foreground">
+          <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-4 sm:px-6">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
+              <Hammer className="size-5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-baseline gap-x-3">
+                <Link to="/welcome" className="text-lg font-bold tracking-tight">IssueForge</Link>
+                <h1 className="text-sm font-medium text-primary-foreground/75">Issue Tracker</h1>
+              </div>
+              <p className="text-xs text-primary-foreground/80">Turn issues into progress.</p>
+            </div>
           </div>
+        </div>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <NavBar />
         </div>
       </header>
-      <main className="mx-auto max-w-5xl p-4">
+      <main className="mx-auto min-h-[65vh] max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
         <Outlet />
       </main>
+      <footer className="border-t bg-card">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm text-muted-foreground sm:px-6">
+          <p>IssueForge <span aria-hidden="true">/</span> Turn issues into progress.</p>
+          <Link to="/welcome" className="font-medium text-primary underline-offset-4 hover:underline">About IssueForge</Link>
+        </div>
+      </footer>
       <Toaster />
     </>
   );

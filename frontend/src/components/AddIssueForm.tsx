@@ -78,7 +78,7 @@ export function AddIssueForm({
   const rootMessage = form.formState.errors.root?.server?.message;
 
   return (
-    <form onSubmit={form.handleSubmit(onValid)} noValidate className="rounded-lg border p-4">
+    <form onSubmit={form.handleSubmit(onValid)} noValidate className="rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
       <FieldGroup>
         <Controller
           name="title"
