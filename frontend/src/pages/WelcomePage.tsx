@@ -9,6 +9,14 @@ const features = [
   { icon: ChartNoAxesCombined, title: "Balance the workload", description: "Use story points to understand the open work across your team." },
 ];
 
+const roleGuide = [
+  { role: "Developer", can: "Create issues, mark assigned issues fixed, and log time.", cannot: "Cannot classify or close issues, delete issues, or manage roles." },
+  { role: "Business Analyst", can: "Create, classify, close, and assign issues.", cannot: "Cannot delete issues or manage roles." },
+  { role: "Quality Analyst", can: "Create issues and manage test cases on assigned issues.", cannot: "Cannot classify or close issues, delete issues, or manage roles." },
+  { role: "Product Manager", can: "Create and assign issues.", cannot: "Cannot classify or close issues, delete issues, or manage roles." },
+  { role: "Technical Manager", can: "Create, assign, and delete issues; manage story points and user roles; delete any comment.", cannot: "Cannot classify or close issues, or change their own role." },
+];
+
 export function WelcomePage() {
   const auth = useAuth();
 
@@ -66,6 +74,25 @@ export function WelcomePage() {
             </article>
           ))}
         </div>
+      </section>
+      <section aria-labelledby="role-guide" className="flex flex-col gap-4">
+        <div>
+          <h2 id="role-guide" className="text-2xl font-semibold">Roles and permissions</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            All signed-in users can view issues and workload. The five team roles can comment and request AI title suggestions.
+            Some actions also require issue ownership or assignment, and some are available through the API only.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {roleGuide.map(({ role, can, cannot }) => (
+            <article key={role} className="rounded-xl border bg-card p-5">
+              <h3 className="font-semibold">{role}</h3>
+              <p className="mt-2 text-sm"><strong>Can:</strong> {can}</p>
+              <p className="mt-1 text-sm"><strong>Cannot:</strong> {cannot}</p>
+            </article>
+          ))}
+        </div>
+        <p className="text-sm text-muted-foreground">New accounts have no team role and start with read-only access. Ask a Technical Manager to assign one.</p>
       </section>
       <section className="flex flex-col gap-4 rounded-2xl border bg-card p-6 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
         <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground"><Sparkles aria-hidden="true" /></span>

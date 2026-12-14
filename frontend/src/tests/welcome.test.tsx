@@ -20,6 +20,9 @@ describe("IssueForge welcome page", () => {
     expect(screen.getByRole("heading", { name: "Turn issues into progress." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Keep work moving" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "See the bigger picture" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Roles and permissions" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Quality Analyst" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Technical Manager" })).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
 
     await userEvent.click(screen.getByRole("link", { name: "Sign in to get started" }));

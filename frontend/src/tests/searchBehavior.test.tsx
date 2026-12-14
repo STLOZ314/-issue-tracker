@@ -68,6 +68,22 @@ describe("Search behavior", () => {
     expect(screen.getByText("Page 2")).toBeInTheDocument();
   });
 
+  it("clears the draft, URL filters, sort and page to restore all results", async () => {
+    installFakeApi();
+    renderSearch("/search?q=login&status=open&priority=high&sort=createdOn&page=2");
+    await screen.findByText("No issues match your search.");
+    await userEvent.clear(screen.getByLabelText("Search words"));
+    await userEvent.type(screen.getByLabelText("Search words"), "unsent draft");
+    await userEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(await screen.findByText("Footer links are broken")).toBeInTheDocument();
+    expect(screen.getByLabelText("Address")).toBeEmptyDOMElement();
+    expect(screen.getByLabelText("Search words")).toHaveValue("");
+    expect(screen.getByLabelText("Status")).toHaveValue("any");
+    expect(screen.getByLabelText("Priority")).toHaveValue("any");
+    expect(screen.getByLabelText("Sort")).toHaveValue("-createdOn");
+    expect(screen.getByText("Page 1")).toBeInTheDocument();
+  });
+
   it("pages results and disables Next on a short page", async () => {
     installFakeApi(Array.from({ length: 6 }, (_, index) => makeIssue(index + 1)));
     renderSearch();

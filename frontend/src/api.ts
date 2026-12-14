@@ -5,10 +5,21 @@ import type { CreateIssueInput } from "./schemas/issueForm";
 import type { Issue, Status } from "./types";
 import { storyPointsSchema, workloadSummarySchema } from "../../src/schemas/workloadSchemas";
 import { titleSuggestionSchema, type TitleSuggestion } from "../../src/schemas/titleRewriteSchemas";
+import { roleNames } from "../../src/permissions";
 
 type FieldProblem = { path: string; message: string };
 
 export type IssueDraft = CreateIssueInput;
+
+export const accountRoleSchema = z.enum([...roleNames, "user"]);
+export type AccountRole = z.infer<typeof accountRoleSchema>;
+const managedUserSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  email: z.string(),
+  role: z.string(),
+});
+export type ManagedUser = z.infer<typeof managedUserSchema>;
 
 const fieldProblemsSchema = z.array(
   z.object({ path: z.string(), message: z.string() }),
@@ -107,6 +118,14 @@ export async function suggestIssueTitle(id: string): Promise<TitleSuggestion> {
 
 export function createIssue(draft: IssueDraft): Promise<Issue> {
   return getJson("/issues", issueSchema, withBody("POST", draft));
+}
+
+export function listManagedUsers(page: number): Promise<{ users: ManagedUser[]; hasNext: boolean }> {
+  return getJson(`/users?page=${page}`, z.object({ users: z.array(managedUserSchema), hasNext: z.boolean() }));
+}
+
+export async function setUserRole(id: string, role: AccountRole): Promise<void> {
+  await send(`/users/${encodeURIComponent(id)}/role`, withBody("PATCH", { role }));
 }
 
 export function updateIssue(

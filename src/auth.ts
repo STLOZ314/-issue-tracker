@@ -19,6 +19,8 @@ export const auth = betterAuth({
   trustedOrigins: [requireEnv("CLIENT_ORIGIN")],
   database: mongodbAdapter(db),
   emailAndPassword: { enabled: true },
+  // Keep role changes behind the route that prevents self-demotion.
+  disabledPaths: ["/admin/set-role"],
   plugins: [
     admin({
       ac,

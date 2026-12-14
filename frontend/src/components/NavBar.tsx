@@ -3,7 +3,7 @@ import { NavLink } from "react-router";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useAuth } from "../auth/AuthContext";
-import { hasRole } from "../auth/permissions";
+import { can, hasRole } from "../auth/permissions";
 import { useExpiredSession } from "../auth/useExpiredSession";
 
 function linkClass({ isActive }: { isActive: boolean }) {
@@ -36,6 +36,9 @@ export function NavBar() {
           <NavLink to="/board" className={linkClass}>Board</NavLink>
           <NavLink to="/dashboard" className={linkClass}>Dashboard</NavLink>
           <NavLink to="/workload" className={linkClass}>Workload</NavLink>
+          {can(auth.user.role, "user:set-role") && (
+            <NavLink to="/roles" className={linkClass}>Role management</NavLink>
+          )}
           <div className="flex min-w-0 flex-wrap items-center gap-2 sm:ml-auto">
             <span className="break-all px-2 text-sm text-muted-foreground">
               {auth.user.name}
