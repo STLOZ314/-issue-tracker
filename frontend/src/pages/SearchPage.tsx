@@ -138,6 +138,7 @@ type SearchPageProps = {
 
 export function SearchPage({ onSelect, onUnauthorized }: SearchPageProps) {
   const [params, setParams] = useSearchParams();
+  const [clearCount, setClearCount] = useState(0);
   const q = params.get("q") ?? "";
   const status = statusOrAny(params.get("status"));
   const priority = priorityOrAny(params.get("priority"));
@@ -163,7 +164,7 @@ export function SearchPage({ onSelect, onUnauthorized }: SearchPageProps) {
         <h2 className="mt-2 text-3xl font-semibold tracking-tight">Search issues</h2>
         <p className="mt-2 text-sm text-muted-foreground">Filters stay in the address, ready to bookmark or share.</p>
       </div>
-      <SearchBox key={q} q={q} onSearch={(text) => change({ q: text })} />
+      <SearchBox key={`${q}-${clearCount}`} q={q} onSearch={(text) => change({ q: text })} />
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
         <label className="flex flex-col gap-1 text-sm">
           Status
@@ -186,6 +187,10 @@ export function SearchPage({ onSelect, onUnauthorized }: SearchPageProps) {
             <NativeSelectOption value="createdOn">oldest first</NativeSelectOption>
           </NativeSelect>
         </label>
+        <Button type="button" variant="outline" onClick={() => {
+          setParams({});
+          setClearCount((value) => value + 1);
+        }}>Clear filters</Button>
       </div>
       <SearchResults
         key={JSON.stringify([q, status, priority, sort, page])}
