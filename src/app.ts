@@ -6,6 +6,7 @@ import { auth } from "./auth.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { requestLogger } from "./middleware/logger.js";
 import { requireAuth } from "./middleware/requireAuth.js";
+import { frontendRouter } from "./frontend.js";
 import issuesRouter from "./routes/issues.js";
 import triageRouter from "./routes/triage.js";
 import { usersRouter } from "./routes/users.js";
@@ -34,15 +35,6 @@ app.use("/api/workload", requireAuth, workloadRouter);
 
 const dist = path.join(import.meta.dirname, "../frontend/dist");
 
-app.use(express.static(dist));
-
-app.get("/{*splat}", (_req, res, next) => {
-  res.sendFile(
-    path.join(dist, "index.html"),
-    (error) => {
-      if (error) next(error);
-    },
-  );
-});
+app.use(frontendRouter(dist));
 
 app.use(errorHandler);
