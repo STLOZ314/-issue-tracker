@@ -16,6 +16,7 @@ import { BoardPage } from "./pages/BoardPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { WorkloadPage } from "./pages/WorkloadPage";
 import { WelcomePage } from "./pages/WelcomePage";
+import { RoleManagementPage } from "./pages/RoleManagementPage";
 
 function Layout() {
   return (
@@ -63,7 +64,7 @@ function RoutedIssueListPage() {
     <>
       {!hasRole(role) && (
         <p className="mb-4 rounded-md border p-3 text-sm text-muted-foreground">
-          You are signed in, but your account has no role yet, so you can look but not change anything.
+          You are signed in, but your account has no role yet. Some actions on existing issues may still be allowed based on ownership or assignment.
         </p>
       )}
       <IssueListPage
@@ -104,6 +105,14 @@ function DashboardRoute() {
   return <DashboardPage onUnauthorized={handleExpired} />;
 }
 
+function RoleManagementRoute() {
+  const auth = useAuth();
+  if (auth.status !== "signed-in" || !can(auth.user.role, "user:set-role")) {
+    return <p role="alert">Only Technical Managers can manage roles.</p>;
+  }
+  return <RoleManagementPage currentUserId={auth.user.id} />;
+}
+
 function App() {
   return (
     <Routes>
@@ -118,6 +127,7 @@ function App() {
           <Route path="board" element={<BoardRoute/>} />
           <Route path="dashboard" element={<DashboardRoute />} />
           <Route path="workload" element={<WorkloadPage />} />
+          <Route path="roles" element={<RoleManagementRoute />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

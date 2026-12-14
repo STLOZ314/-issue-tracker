@@ -5,6 +5,11 @@ A RESTful API issue tracker built with Node.js, Express, TypeScript, and React.
 The public IssueForge welcome page is available at `/welcome`; new users can register at `/sign-up`.
 New accounts can view issues; a Technical Manager must assign a role before they can make changes.
 The signed-in workspace brings issues, search, the board, dashboard, and workload together in the navigation.
+The welcome page describes the roles and their permissions. Search's Clear filters button resets the
+query, filters, sort, and page. Technical Managers can use `/roles` to assign or remove another
+account's team role; they cannot change their own role. Some actions on existing issues also depend
+on ownership or assignment. The API protects both the
+paginated user list (`GET /users?page=1`) and role changes (`PATCH /users/:id/role`).
 
 ## Live Deployment
 
