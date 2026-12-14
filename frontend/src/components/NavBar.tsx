@@ -48,7 +48,10 @@ export function NavBar() {
         </>
       )}
       {auth.status === "signed-out" && (
-        <NavLink to="/sign-in" className={linkClass}>Sign in</NavLink>
+        <>
+          <NavLink to="/sign-in" className={linkClass}>Sign in</NavLink>
+          <NavLink to="/sign-up" className={linkClass}>Create account</NavLink>
+        </>
       )}
       {error && <p role="alert">{error}</p>}
     </nav>

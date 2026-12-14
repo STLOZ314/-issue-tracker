@@ -11,6 +11,7 @@ import { IssueEditPage } from "./pages/IssueEditPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { SearchPage } from "./pages/SearchPage";
 import { SignInPage } from "./pages/SignInPage";
+import { SignUpPage } from "./pages/SignUpPage";
 import { BoardPage } from "./pages/BoardPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { WorkloadPage } from "./pages/WorkloadPage";
@@ -108,6 +109,7 @@ function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="sign-in" element={<SignInPage />} />
+        <Route path="sign-up" element={<SignUpPage />} />
         <Route path="welcome" element={<WelcomePage />} />
         <Route element={<RequireAuth />}>
           <Route index element={<RoutedIssueListPage />} />

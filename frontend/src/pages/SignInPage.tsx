@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import { Navigate, useLocation, useSearchParams } from "react-router";
+import { Link, Navigate, useLocation, useSearchParams } from "react-router";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -120,6 +120,10 @@ export function SignInPage() {
       <Button type="button" variant="outline" onClick={onGoogle}>
         Sign in with Google
       </Button>
+      <p className="text-sm text-muted-foreground">
+        New to IssueForge?{" "}
+        <Link to="/sign-up" state={location.state} className="font-medium text-primary underline-offset-4 hover:underline">Create account</Link>
+      </p>
     </section>
   );
 }

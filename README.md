@@ -2,7 +2,8 @@
 
 A RESTful API issue tracker built with Node.js, Express, TypeScript, and React.
 
-The public IssueForge welcome page is available at `/welcome`; sign in from there to use the tracker.
+The public IssueForge welcome page is available at `/welcome`; new users can register at `/sign-up`.
+New accounts can view issues; a Technical Manager must assign a role before they can make changes.
 The signed-in workspace brings issues, search, the board, dashboard, and workload together in the navigation.
 
 ## Live Deployment
