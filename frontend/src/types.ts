@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const statusSchema = z.enum(["open", "in-progress", "closed"]);
 export const prioritySchema = z.enum(["low", "medium", "high"]);
+export const classificationSchema = z.enum(["unclassified", "approved", "unapproved", "duplicate"]);
 
 const userRefSchema = z.object({
   userId: z.string(),
@@ -17,6 +18,10 @@ export const issueSchema = z.object({
   status: statusSchema,
   author: userRefSchema,
   assignedTo: userRefSchema.optional(),
+  classification: z.string().optional(),
+  fixed: z.object({ fixedOnVersion: z.string() }).optional(),
+  testCases: z.array(z.object({ _id: z.string(), passed: z.boolean() })).optional(),
+  timeLog: z.array(z.object({ hoursWorked: z.number() })).optional(),
   createdOn: z.string(),
 });
 

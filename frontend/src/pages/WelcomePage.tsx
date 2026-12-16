@@ -80,7 +80,7 @@ export function WelcomePage() {
           <h2 id="role-guide" className="text-2xl font-semibold">Roles and permissions</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             All signed-in users can view issues and workload. The five team roles can comment and request AI title suggestions.
-            Some actions also require issue ownership or assignment, and some are available through the API only.
+            Some actions also require issue ownership or assignment.
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">

@@ -6,9 +6,39 @@ import { auth } from "../auth.js";
 import { getDb } from "../db.js";
 import { requirePermission } from "../middleware/requirePermission.js";
 import { validateBody, validateQuery } from "../middleware/validate.js";
+import { assignableRoles } from "../permissions.js";
 import { setRoleSchema, userListQuerySchema } from "../schemas/userSchemas.js";
 
 export const usersRouter = Router();
+
+usersRouter.get(
+  "/assignable",
+  requirePermission("issue", "assign"),
+  validateQuery(userListQuerySchema),
+  async (req, res, next) => {
+    try {
+      const { page } = userListQuerySchema.parse(req.query);
+      const pageSize = 20;
+      const db = await getDb();
+      const users = await db.collection<{ name: string; role: string }>("user")
+        .find({ role: { $in: [...assignableRoles] } }, { projection: { name: 1, role: 1 } })
+        .sort({ _id: 1 })
+        .skip((page - 1) * pageSize)
+        .limit(pageSize + 1)
+        .toArray();
+      res.json({
+        users: users.slice(0, pageSize).map((user) => ({
+          id: user._id.toString(),
+          name: user.name,
+          role: user.role,
+        })),
+        hasNext: users.length > pageSize,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 usersRouter.get(
   "/",

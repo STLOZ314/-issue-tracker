@@ -30,6 +30,26 @@ beforeEach(() => {
 });
 
 describe("role management", () => {
+  it("limits the assignable-user directory to assigners and omits email addresses", async () => {
+    userHasPermission.mockResolvedValueOnce({ success: false });
+    expect((await request(app).get("/users/assignable")).status).toBe(403);
+    expect(find).not.toHaveBeenCalled();
+
+    toArray.mockResolvedValueOnce([{ _id: new ObjectId(id), name: "Developer", role: "developer", email: "private@example.com" }]);
+    const response = await request(app).get("/users/assignable?page=2");
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ users: [{ id, name: "Developer", role: "developer" }], hasNext: false });
+    expect(userHasPermission).toHaveBeenLastCalledWith({
+      body: { userId: "manager", permissions: { issue: ["assign"] } },
+    });
+    expect(find).toHaveBeenCalledWith(
+      { role: { $in: ["developer", "businessAnalyst", "qualityAnalyst"] } },
+      { projection: { name: 1, role: 1 } },
+    );
+    expect(skip).toHaveBeenCalledWith(20);
+    expect((await request(app).get("/users/assignable?page=0")).status).toBe(400);
+  });
+
   it("only grants role management permission to Technical Managers", () => {
     for (const [name, role] of Object.entries(authRoles)) {
       expect(role.authorize({ user: ["set-role"] }).success).toBe(name === "technicalManager");
