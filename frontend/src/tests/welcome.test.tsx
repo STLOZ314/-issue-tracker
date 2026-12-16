@@ -23,6 +23,7 @@ describe("IssueForge welcome page", () => {
     expect(screen.getByRole("heading", { name: "Roles and permissions" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Quality Analyst" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Technical Manager" })).toBeInTheDocument();
+    expect(within(screen.getByRole("contentinfo")).getByText("IssueForge by Ozzy Birge, AWD 1111 at Ranken Technical College")).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
 
     await userEvent.click(screen.getByRole("link", { name: "Sign in to get started" }));

@@ -44,8 +44,8 @@ function Layout() {
         <Outlet />
       </main>
       <footer className="border-t bg-card">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm text-muted-foreground sm:px-6">
-          <p>IssueForge <span aria-hidden="true">/</span> Turn issues into progress.</p>
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-5 text-center text-sm text-muted-foreground sm:px-6">
+          <p>IssueForge by Ozzy Birge, AWD 1111 at Ranken Technical College</p>
           <Link to="/welcome" className="font-medium text-primary underline-offset-4 hover:underline">About IssueForge</Link>
         </div>
       </footer>
