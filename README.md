@@ -8,7 +8,10 @@ The signed-in workspace brings issues, search, the board, dashboard, and workloa
 The welcome page describes the roles and their permissions. Search's Clear filters button resets the
 query, filters, sort, and page. Technical Managers can use `/roles` to assign or remove another
 account's team role; they cannot change their own role. Some actions on existing issues also depend
-on ownership or assignment. The API protects both the
+on ownership or assignment. Open an issue to assign or classify it, record time or a fix,
+and manage test results when your role and assignment permit those actions. Assignee choices
+are limited to Developers, Business Analysts, and Quality Analysts. Test cases record a pass/fail
+result. Story points are managed on the Workload page. The API protects both the
 paginated user list (`GET /users?page=1`) and role changes (`PATCH /users/:id/role`).
 
 ## Local setup

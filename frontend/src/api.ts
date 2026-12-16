@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { issueSchema, statusSchema } from "./types";
+import { classificationSchema, issueSchema, statusSchema } from "./types";
 
 import type { CreateIssueInput } from "./schemas/issueForm";
 import type { Issue, Status } from "./types";
@@ -122,6 +122,37 @@ export function createIssue(draft: IssueDraft): Promise<Issue> {
 
 export function listManagedUsers(page: number): Promise<{ users: ManagedUser[]; hasNext: boolean }> {
   return getJson(`/users?page=${page}`, z.object({ users: z.array(managedUserSchema), hasNext: z.boolean() }));
+}
+
+export function listAssignableUsers(page: number) {
+  return getJson(`/users/assignable?page=${page}`, z.object({
+    users: z.array(z.object({ id: z.string(), name: z.string(), role: z.string() })),
+    hasNext: z.boolean(),
+  }));
+}
+
+export function assignIssue(id: string, userId: string, fullName: string): Promise<Issue> {
+  return getJson(`/issues/${encodeURIComponent(id)}/assign`, issueSchema, withBody("PATCH", { userId, fullName }));
+}
+
+export function classifyIssue(id: string, classification: string): Promise<Issue> {
+  return getJson(`/issues/${encodeURIComponent(id)}/classify`, issueSchema, withBody("PATCH", { classification: classificationSchema.parse(classification) }));
+}
+
+export function markIssueFixed(id: string, fixedOnVersion: string): Promise<Issue> {
+  return getJson(`/issues/${encodeURIComponent(id)}/fixed`, issueSchema, withBody("PATCH", { fixedOnVersion }));
+}
+
+export function logIssueTime(id: string, hoursWorked: number): Promise<Issue> {
+  return getJson(`/issues/${encodeURIComponent(id)}/time-log`, issueSchema, withBody("POST", { hoursWorked }));
+}
+
+export function addTestCase(id: string): Promise<Issue> {
+  return getJson(`/issues/${encodeURIComponent(id)}/test-cases`, issueSchema, withBody("POST", {}));
+}
+
+export function setTestCaseResult(id: string, testCaseId: string, passed: boolean): Promise<Issue> {
+  return getJson(`/issues/${encodeURIComponent(id)}/test-cases/${encodeURIComponent(testCaseId)}`, issueSchema, withBody("PATCH", { passed }));
 }
 
 export async function setUserRole(id: string, role: AccountRole): Promise<void> {
